@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harish – Boyfriend Resume 💌</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --rose:  #b83057;
+    --deep:  #7a1535;
+    --blush: #f5d0da;
+    --petal: #fdf0f3;
+    --gold:  #c89b5e;
+    --ink:   #2b1a24;
+    --soft:  #7d5065;
+    --cream: #fffaf8;
+  }
+
+  body {
+    background: var(--petal);
+    background-image:
+      radial-gradient(ellipse at 20% 10%, #fce4ec88 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 90%, #fce4ec55 0%, transparent 50%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 40px 16px 80px;
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* Floating Hearts */
+  .heart {
+    position: fixed;
+    opacity: 0;
+    animation: floatUp linear infinite;
+    pointer-events: none;
+    z-index: 0;
+  }
+  @keyframes floatUp {
+    0%   { transform: translateY(110vh) scale(0.5) rotate(-10deg); opacity: 0; }
+    10%  { opacity: 0.75; }
+    90%  { opacity: 0.35; }
+    100% { transform: translateY(-80px) scale(1.1) rotate(10deg); opacity: 0; }
+  }
+
+  /* Resume Card */
+  .resume {
+    position: relative;
+    z-index: 1;
+    background: var(--cream);
+    max-width: 780px;
+    width: 100%;
+    border-radius: 6px;
+    box-shadow:
+      0 2px 0 var(--gold),
+      0 4px 0 #e8b07035,
+      0 12px 40px #b8305722,
+      0 40px 100px #b8305714;
+    animation: fadeUp 1s cubic-bezier(0.16,1,0.3,1) both;
+    overflow: hidden;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(50px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0)    scale(1); }
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(140deg, #c0365a 0%, #8b1f3c 55%, #5a0e26 100%);
+    padding: 52px 48px 44px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 85% 20%, rgba(255,255,255,0.08) 0%, transparent 45%),
+      radial-gradient(circle at 15% 80%, rgba(255,255,255,0.06) 0%, transparent 35%);
+    pointer-events: none;
+  }
+  .header::after {
+    content: '♥  ♥  ♥  ♥  ♥  ♥  ♥  ♥  ♥  ♥  ♥  ♥  ♥  ♥  ♥';
+    position: absolute;
+    bottom: 10px; left: 0; right: 0;
+    text-align: center;
+    font-size: 0.65rem;
+    color: rgba(255,255,255,0.10);
+    letter-spacing: 8px;
+    pointer-events: none;
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    position: relative; z-index: 1;
+  }
+  .avatar {
+    width: 96px; height: 96px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #fce4ec, #fff0f4);
+    border: 3px solid rgba(255,255,255,0.35);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.8rem;
+    flex-shrink: 0;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.25);
+    animation: heartbeat 2.8s ease-in-out infinite;
+  }
+  @keyframes heartbeat {
+    0%,100% { transform: scale(1); }
+    14%     { transform: scale(1.08); }
+    28%     { transform: scale(1); }
+    42%     { transform: scale(1.04); }
+    56%     { transform: scale(1); }
+  }
+
+  .name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 6vw, 3rem);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+  }
+  .subtitle {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.35rem;
+    color: #ffc8d6;
+    margin-top: 5px;
+    display: block;
+  }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 28px;
+    margin-top: 22px;
+    position: relative; z-index: 1;
+  }
+  .meta-item {
+    font-size: 0.9rem;
+    color: #ffb3c4;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .meta-item strong { color: #fff; font-weight: 400; }
+
+  /* BODY */
+  .body { padding: 0 48px 52px; }
+
+  /* SECTIONS */
+  .section { margin-top: 42px; }
+  .section-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--rose);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--blush), transparent);
+  }
+
+  /* OBJECTIVE */
+  .objective {
+    background: linear-gradient(135deg, #fff0f4, #fff8fa);
+    border-left: 3px solid var(--rose);
+    border-radius: 0 8px 8px 0;
+    padding: 20px 24px;
+    font-size: 1.12rem;
+    line-height: 1.8;
+    color: var(--ink);
+    font-style: italic;
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(208px, 1fr));
+    gap: 14px;
+  }
+  .skill-card {
+    background: #fff;
+    border: 1px solid #f0d6dc;
+    border-radius: 10px;
+    padding: 16px 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    transition: transform 0.22s, box-shadow 0.22s;
+  }
+  .skill-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 28px #c0365a1a;
+  }
+  .skill-icon { font-size: 1.5rem; flex-shrink: 0; line-height: 1; margin-top: 2px; }
+  .skill-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--rose);
+    display: block;
+  }
+  .skill-desc {
+    font-size: 0.84rem;
+    color: var(--soft);
+    line-height: 1.55;
+    margin-top: 3px;
+  }
+
+  /* EXPERIENCE */
+  .exp-item { display: flex; gap: 20px; margin-bottom: 28px; }
+  .exp-item:last-child { margin-bottom: 0; }
+  .exp-dot-line { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; padding-top: 4px; }
+  .exp-dot { width: 12px; height: 12px; background: var(--rose); border-radius: 50%; box-shadow: 0 0 0 3px #f5c0cc; }
+  .exp-line { flex: 1; width: 2px; background: linear-gradient(to bottom, var(--blush), transparent); margin-top: 6px; }
+  .exp-role { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; color: var(--ink); }
+  .exp-company { font-family: 'Dancing Script', cursive; font-size: 1rem; color: var(--rose); margin: 2px 0 8px; display: block; }
+  .exp-desc { font-size: 0.93rem; color: var(--soft); line-height: 1.75; }
+
+  /* QUALITIES */
+  .qualities { display: flex; flex-wrap: wrap; gap: 10px; }
+  .badge {
+    background: linear-gradient(135deg, #fce4ec, #fff0f4);
+    border: 1px solid #f0c0cc;
+    color: var(--rose);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 7px 16px;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+    transition: background 0.2s, transform 0.15s;
+    cursor: default;
+  }
+  .badge:hover {
+    background: linear-gradient(135deg, var(--rose), var(--deep));
+    color: #fff;
+    border-color: transparent;
+    transform: scale(1.06);
+  }
+
+  /* QUOTES */
+  .quotes-list { display: flex; flex-direction: column; gap: 18px; }
+  .quote-card {
+    position: relative;
+    background: linear-gradient(135deg, #fff5f7, #fff);
+    border: 1px solid #f0d0d8;
+    border-radius: 12px;
+    padding: 22px 24px 18px 46px;
+    overflow: hidden;
+  }
+  .quote-card::before {
+    content: '\201C';
+    position: absolute;
+    top: -6px; left: 10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 5.5rem;
+    color: var(--blush);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .quote-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.02rem;
+    line-height: 1.8;
+    color: var(--ink);
+  }
+  .quote-author {
+    display: block;
+    margin-top: 10px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 0.95rem;
+    color: var(--soft);
+    text-align: right;
+  }
+
+  /* PROMISE LETTER */
+  .offer-letter {
+    background: linear-gradient(140deg, #5a0e26, #8b1f3c 60%, #b03050);
+    border-radius: 12px;
+    padding: 34px 38px;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .offer-letter::before {
+    content: '♥';
+    position: absolute;
+    right: 22px; top: 12px;
+    font-size: 7rem;
+    color: rgba(255,255,255,0.05);
+    pointer-events: none;
+  }
+  .offer-title { font-family: 'Dancing Script', cursive; font-size: 1.65rem; color: #ffc8d6; margin-bottom: 16px; }
+  .offer-body { font-size: 1rem; line-height: 1.9; color: #ffe4ea; }
+  .offer-body strong { color: #fff; font-weight: 600; }
+  .offer-sig { margin-top: 24px; display: flex; justify-content: flex-end; }
+  .offer-sig-inner { text-align: right; }
+  .sig-name { font-family: 'Dancing Script', cursive; font-size: 1.9rem; color: #ffc8d6; }
+  .sig-title { font-size: 0.78rem; color: #ffb3c4; letter-spacing: 0.12em; text-transform: uppercase; }
+
+  /* FOOTER */
+  .footer {
+    margin-top: 44px;
+    padding-top: 24px;
+    border-top: 1px dashed #f0d0d8;
+    text-align: center;
+  }
+  .footer-hearts { font-size: 1.3rem; letter-spacing: 6px; }
+  .footer-note { font-family: 'Dancing Script', cursive; font-size: 1.1rem; color: var(--soft); margin-top: 8px; }
+
+  @media (max-width: 600px) {
+    .header { padding: 36px 24px 32px; }
+    .body   { padding: 0 22px 40px; }
+    .header-top { flex-direction: column; text-align: center; }
+    .meta-row   { justify-content: center; }
+    .offer-letter { padding: 24px 22px; }
+  }
+</style>
+</head>
+<body>
+
+<script>
+  const emojis = ['❤️','💕','💗','💓','💖','🌹','💝','💞','🌸'];
+  for (let i = 0; i < 20; i++) {
+    const h = document.createElement('div');
+    h.className = 'heart';
+    h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    h.style.left   = (Math.random() * 100) + 'vw';
+    h.style.animationDuration = (9 + Math.random() * 14) + 's';
+    h.style.animationDelay   = (Math.random() * 14) + 's';
+    h.style.fontSize = (0.8 + Math.random() * 1.3) + 'rem';
+    document.body.appendChild(h);
+  }
+</script>
+
+<div class="resume">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-top">
+      <div class="avatar">💖</div>
+      <div>
+        <div class="name">Harish</div>
+        <span class="subtitle">Your One &amp; Only ♥ Available Exclusively for You</span>
+      </div>
+    </div>
+    <div class="meta-row">
+      <div class="meta-item">❤️ <strong>Status:</strong>&nbsp;Fully Taken — by you</div>
+      <div class="meta-item">🌟 <strong>Experience:</strong>&nbsp;Lifetime commitment</div>
+      <div class="meta-item">📍 <strong>Location:</strong>&nbsp;Wherever you are</div>
+      <div class="meta-item">💌 <strong>Availability:</strong>&nbsp;24 / 7 / 365</div>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <!-- OBJECTIVE -->
+    <div class="section">
+      <div class="section-label">Objective</div>
+      <div class="objective">
+        To love you unconditionally, treat you like the queen you are, and be the kind of partner who makes every ordinary moment feel extraordinary. I am here — fully, loyally, and completely — for you alone.
+      </div>
+    </div>
+
+    <!-- SKILLS -->
+    <div class="section">
+      <div class="section-label">Core Competencies</div>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-icon">💯</div>
+          <div>
+            <span class="skill-name">100% Loyalty</span>
+            <span class="skill-desc">Certified faithful — my heart has only one address, and it's yours.</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">🤗</div>
+          <div>
+            <span class="skill-name">Deep Caring</span>
+            <span class="skill-desc">Your happiness is my priority. I notice the little things so you always feel seen.</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">👑</div>
+          <div>
+            <span class="skill-name">Queen Treatment</span>
+            <span class="skill-desc">You will always be respected, adored, and cherished like royalty.</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">🛡️</div>
+          <div>
+            <span class="skill-name">Protector Mode</span>
+            <span class="skill-desc">Your safety, comfort, and peace of mind will always come first.</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">👂</div>
+          <div>
+            <span class="skill-name">Active Listening</span>
+            <span class="skill-desc">I listen to understand, not just to reply — every word you say matters.</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">😂</div>
+          <div>
+            <span class="skill-name">Making You Smile</span>
+            <span class="skill-desc">Expert at turning bad days around and keeping life full of laughter.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXPERIENCE -->
+    <div class="section">
+      <div class="section-label">Relationship Experience</div>
+
+      <div class="exp-item">
+        <div class="exp-dot-line"><div class="exp-dot"></div><div class="exp-line"></div></div>
+        <div class="exp-content">
+          <div class="exp-role">Chief Happiness Officer</div>
+          <span class="exp-company">Your Heart &amp; Soul ♥ · Present</span>
+          <div class="exp-desc">Dedicated to your joy around the clock. Responsible for surprise smiles, warm hugs, and ensuring you never doubt how loved you are. Zero broken promises — maintained consistently.</div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-dot-line"><div class="exp-dot"></div><div class="exp-line"></div></div>
+        <div class="exp-content">
+          <div class="exp-role">Head of Support &amp; Comfort</div>
+          <span class="exp-company">Through Every Storm · Always</span>
+          <div class="exp-desc">Specialized in being the calm in your chaos — consistent emotional support, late-night conversations, and a shoulder that never gets tired.</div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-dot-line"><div class="exp-dot"></div></div>
+        <div class="exp-content">
+          <div class="exp-role">Director of Quality Time</div>
+          <span class="exp-company">Every Moment Together · Lifetime Contract</span>
+          <div class="exp-desc">Transforms ordinary days into memories worth keeping. From quiet evenings to spontaneous adventures — present and fully engaged, always.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PERSONAL QUALITIES -->
+    <div class="section">
+      <div class="section-label">Personal Qualities</div>
+      <div class="qualities">
+        <span class="badge">💎 Loyal to the Core</span>
+        <span class="badge">🌹 Deeply Romantic</span>
+        <span class="badge">🤝 Trustworthy</span>
+        <span class="badge">💬 Open &amp; Honest</span>
+        <span class="badge">🧠 Understanding</span>
+        <span class="badge">🎯 Committed</span>
+        <span class="badge">🌙 Midnight Texter</span>
+        <span class="badge">☀️ Your Morning Sunshine</span>
+        <span class="badge">🏅 Zero Drama</span>
+        <span class="badge">🔐 Keeps Every Secret</span>
+        <span class="badge">🎁 Thoughtful &amp; Caring</span>
+        <span class="badge">❤️ Loves You Endlessly</span>
+      </div>
+    </div>
+
+    <!-- QUOTES -->
+    <div class="section">
+      <div class="section-label">Words from the Heart</div>
+      <div class="quotes-list">
+
+        <div class="quote-card">
+          <p class="quote-text">You are every reason, every hope, and every dream I've ever had. Being with you is the only thing in this world that makes complete sense.</p>
+          <span class="quote-author">— Harish, always ♥</span>
+        </div>
+
+        <div class="quote-card">
+          <p class="quote-text">In you, I found what I didn't know I was looking for — someone who feels like home, adventure, and peace all at once.</p>
+          <span class="quote-author">— Harish, for you 🌹</span>
+        </div>
+
+        <div class="quote-card">
+          <p class="quote-text">I choose you. Not just on the easy days, but especially on the hard ones. Every single day, without hesitation, I choose you.</p>
+          <span class="quote-author">— Harish, with all his heart 💖</span>
+        </div>
+
+        <div class="quote-card">
+          <p class="quote-text">You are not just my love — you are my everything. My first thought in the morning, my last prayer at night, and every smile in between.</p>
+          <span class="quote-author">— Harish 💕</span>
+        </div>
+
+        <div class="quote-card">
+          <p class="quote-text">A queen deserves a king who sees her worth even when she forgets it herself. I see you — all of you — and I am endlessly in awe.</p>
+          <span class="quote-author">— Harish, your loyal one 👑</span>
+        </div>
+
+        <div class="quote-card">
+          <p class="quote-text">Loving you is not something I do — it is something I am. It is woven into every part of me, and nothing could ever change that.</p>
+          <span class="quote-author">— Harish, truly &amp; deeply 🌸</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- PROMISE LETTER -->
+    <div class="section">
+      <div class="offer-letter">
+        <div class="offer-title">💌 Letter of Commitment</div>
+        <div class="offer-body">
+          This is to formally declare that <strong>I, Harish</strong>, am wholly and unconditionally committed to loving you with everything I have.<br><br>
+          I promise to treat you as my <strong>queen</strong> — in public and in private, on good days and difficult ones. I will stand by your side, celebrate every version of you, and never let you forget how extraordinary you are.<br><br>
+          You are not just part of my life. <strong>You are my everything.</strong> And I intend to spend every day proving that to you.
+        </div>
+        <div class="offer-sig">
+          <div class="offer-sig-inner">
+            <div class="sig-name">Harish ♥</div>
+            <div class="sig-title">Your Loyal &amp; Loving Partner · For Life</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      <div class="footer-hearts">💕 ❤️ 💗 ❤️ 💕</div>
+      <div class="footer-note">Made with love, just for you — my queen, my everything. 🌹</div>
+    </div>
+
+  </div><!-- /body -->
+</div><!-- /resume -->
+
+</body>
+</html>

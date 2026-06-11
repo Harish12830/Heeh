@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 🫂</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #fdf6ee;
+    --blush: #f2c4ce;
+    --rose: #c97b8a;
+    --deep: #6b3a47;
+    --text: #3d2530;
+    --gold: #d4a843;
+  }
+
+  body {
+    background: var(--cream);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Lato', sans-serif;
+    overflow-x: hidden;
+    padding: 2rem 1rem;
+  }
+
+  /* Floating petals background */
+  .petals {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  .petal {
+    position: absolute;
+    top: -30px;
+    font-size: 1.2rem;
+    opacity: 0;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    0%   { opacity: 0; transform: translateY(0) rotate(0deg); }
+    10%  { opacity: 0.7; }
+    90%  { opacity: 0.4; }
+    100% { opacity: 0; transform: translateY(110vh) rotate(360deg); }
+  }
+
+  /* Letter card */
+  .letter-wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 600px;
+    width: 100%;
+    animation: fadeUp 1.2s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .letter {
+    background: #fff9f4;
+    border: 1px solid #e8cfd4;
+    border-radius: 4px;
+    padding: 3rem 2.8rem;
+    box-shadow:
+      0 2px 6px rgba(180,100,120,0.08),
+      0 12px 40px rgba(180,100,120,0.12),
+      inset 0 0 60px rgba(242,196,206,0.15);
+    position: relative;
+  }
+
+  /* Corner florals */
+  .letter::before, .letter::after {
+    content: "✿";
+    font-size: 1.4rem;
+    color: var(--blush);
+    position: absolute;
+  }
+  .letter::before { top: 1rem; left: 1.2rem; }
+  .letter::after  { bottom: 1rem; right: 1.2rem; }
+
+  .top-ornament {
+    text-align: center;
+    font-size: 1.5rem;
+    margin-bottom: 1.6rem;
+    letter-spacing: 0.4rem;
+    color: var(--rose);
+    animation: fadeUp 1.4s ease 0.2s both;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    color: var(--deep);
+    text-align: center;
+    margin-bottom: 2rem;
+    line-height: 1.4;
+    animation: fadeUp 1.4s ease 0.3s both;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--rose);
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin: 1.8rem 0;
+    animation: fadeUp 1.4s ease 0.4s both;
+  }
+  .divider::before, .divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--blush), transparent);
+  }
+  .divider span { color: var(--rose); font-size: 0.9rem; }
+
+  p {
+    font-size: 1.05rem;
+    color: var(--text);
+    line-height: 1.9;
+    font-weight: 300;
+    margin-bottom: 1.2rem;
+    animation: fadeUp 1.4s ease 0.5s both;
+  }
+
+  p.indent { text-indent: 1.5rem; }
+
+  .highlight {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--rose);
+    font-size: 1.12rem;
+  }
+
+  .quote-block {
+    border-left: 3px solid var(--blush);
+    margin: 2rem 0;
+    padding: 1rem 1.4rem;
+    background: rgba(242,196,206,0.1);
+    border-radius: 0 4px 4px 0;
+    animation: fadeUp 1.4s ease 0.6s both;
+  }
+
+  .quote-block p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--deep);
+    margin: 0;
+  }
+
+  .sign-off {
+    text-align: center;
+    margin-top: 2.4rem;
+    animation: fadeUp 1.4s ease 0.7s both;
+  }
+
+  .sign-off .big {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--deep);
+    display: block;
+    margin-top: 0.6rem;
+  }
+
+  .friendship-badge {
+    display: inline-block;
+    margin-top: 1.6rem;
+    padding: 0.7rem 2rem;
+    border: 2px solid var(--rose);
+    border-radius: 50px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--rose);
+    letter-spacing: 0.03rem;
+    animation: pulse 3s ease-in-out infinite, fadeUp 1.4s ease 0.8s both;
+    cursor: default;
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(201,123,138,0.3); }
+    50%       { box-shadow: 0 0 0 10px rgba(201,123,138,0); }
+  }
+
+  .bottom-ornament {
+    text-align: center;
+    margin-top: 2rem;
+    color: var(--blush);
+    font-size: 1.1rem;
+    letter-spacing: 0.5rem;
+    animation: fadeUp 1.4s ease 0.9s both;
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating petals -->
+<div class="petals" id="petals"></div>
+
+<div class="letter-wrap">
+  <div class="letter">
+
+    <div class="top-ornament">✦ &nbsp; ✿ &nbsp; ✦</div>
+
+    <h1>To You, My <em>Queen</em> 💜</h1>
+
+    <div class="divider"><span>❦</span></div>
+
+    <p class="indent">I know you have a big decision ahead of you — going abroad, figuring things out, carrying so much at once. And I know I didn't make it easier when I should have.</p>
+
+    <p class="indent">I'm sorry for that. Truly.</p>
+
+    <div class="quote-block">
+      <p>"Whatever you decide — I'm not going anywhere. The decision is yours, and I will respect it completely."</p>
+    </div>
+
+    <p class="indent">If the road gets hard, I'll be there. If the skies get heavy, I'll be there. If you just need someone to exist beside you quietly — <span class="highlight">I'll be there for you, and with you.</span></p>
+
+    <p class="indent">You don't have to figure everything out today. You don't have to have all the answers. All I need you to know is that no matter what shape this becomes — I will stand with you.</p>
+
+    <p class="indent">You are brave, you are strong, and you deserve every good thing this world is about to give you. Go get it. I'll be cheering the loudest. 🫂</p>
+
+    <div class="divider"><span>❦</span></div>
+
+    <div class="sign-off">
+      <span style="font-size:0.9rem; color:var(--rose); letter-spacing:0.1rem; text-transform:uppercase;">With all my heart</span>
+      <span class="big">Always yours 💜</span>
+      <br>
+      <span class="friendship-badge">" I friendship you " 🫂❤️</span>
+    </div>
+
+    <div class="bottom-ornament">✿ &nbsp; ✦ &nbsp; ✿</div>
+
+  </div>
+</div>
+
+<script>
+  const emojis = ["🌸","✿","💮","🌷","💜","🫧","✦"];
+  const container = document.getElementById("petals");
+
+  for (let i = 0; i < 22; i++) {
+    const el = document.createElement("div");
+    el.className = "petal";
+    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.fontSize = (0.8 + Math.random() * 0.8) + "rem";
+    el.style.animationDuration = (8 + Math.random() * 10) + "s";
+    el.style.animationDelay = (Math.random() * 12) + "s";
+    container.appendChild(el);
+  }
+</script>
+</body>
+</html>

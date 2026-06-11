@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>A Letter From My Heart</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Great+Vibes&family=Lato:wght@300;400&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --rose:     #c0394b;
+    --rose-lt:  #e8758a;
+    --blush:    #f7e8ec;
+    --petal:    #fdf3f5;
+    --gold:     #c9943a;
+    --ink:      #2a1a1f;
+    --muted:    #7a5560;
+  }
+
+  body {
+    background: #1a0a0e;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 16px;
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+  }
+
+  /* ── floating petals ── */
+  .petals { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .petal {
+    position: absolute;
+    top: -60px;
+    width: 12px; height: 18px;
+    border-radius: 50% 0 50% 0;
+    opacity: 0;
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    0%   { transform: translateX(0) rotate(0deg);   opacity: 0; }
+    10%  { opacity: .55; }
+    90%  { opacity: .35; }
+    100% { transform: translateX(80px) rotate(360deg) translateY(110vh); opacity: 0; }
+  }
+
+  /* ── envelope wrapper ── */
+  .envelope {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+    width: 100%;
+    background: var(--petal);
+    border-radius: 4px;
+    box-shadow:
+      0 0 0 1px rgba(192,57,75,.18),
+      0 8px 40px rgba(0,0,0,.55),
+      0 2px 8px rgba(192,57,75,.2);
+    animation: rise .9s cubic-bezier(.22,1,.36,1) both;
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(40px) scale(.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* ── decorative top band ── */
+  .band {
+    background: linear-gradient(135deg, var(--rose) 0%, #8b1a2a 50%, var(--rose) 100%);
+    padding: 28px 40px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    border-radius: 4px 4px 0 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .band::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 6px,
+      rgba(255,255,255,.04) 6px,
+      rgba(255,255,255,.04) 12px
+    );
+  }
+  .band-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(2rem, 6vw, 3rem);
+    color: #fff;
+    letter-spacing: .02em;
+    text-shadow: 0 2px 12px rgba(0,0,0,.4);
+    position: relative;
+  }
+  .heart-icon { font-size: 1.6rem; animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse {
+    0%,100% { transform: scale(1);   }
+    50%      { transform: scale(1.2); }
+  }
+
+  /* ── wax seal ── */
+  .seal-wrap {
+    display: flex;
+    justify-content: center;
+    margin-top: -28px;
+    position: relative;
+    z-index: 2;
+  }
+  .seal {
+    width: 56px; height: 56px;
+    background: radial-gradient(circle at 35% 35%, #e05068, var(--rose) 55%, #7a1525);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    box-shadow: 0 3px 12px rgba(0,0,0,.4), inset 0 1px 3px rgba(255,255,255,.2);
+    border: 2px solid rgba(201,148,58,.5);
+    animation: sealPop .6s .7s cubic-bezier(.34,1.56,.64,1) both;
+  }
+  @keyframes sealPop {
+    from { transform: scale(0) rotate(-180deg); opacity: 0; }
+    to   { transform: scale(1) rotate(0deg);    opacity: 1; }
+  }
+
+  /* ── letter body ── */
+  .letter {
+    padding: 36px 44px 44px;
+    position: relative;
+  }
+  .letter::before {
+    content: '';
+    position: absolute;
+    left: 82px; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, rgba(192,57,75,.18) 15%, rgba(192,57,75,.18) 85%, transparent);
+  }
+
+  /* lined paper effect */
+  .lines {
+    position: absolute;
+    inset: 36px 0 0;
+    pointer-events: none;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent,
+      transparent 31px,
+      rgba(192,57,75,.07) 31px,
+      rgba(192,57,75,.07) 32px
+    );
+  }
+
+  .date {
+    text-align: right;
+    font-size: .88rem;
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 28px;
+    letter-spacing: .04em;
+  }
+
+  .salutation {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    color: var(--rose);
+    margin-bottom: 22px;
+    line-height: 1.2;
+  }
+
+  p {
+    font-size: clamp(1rem, 2.2vw, 1.13rem);
+    line-height: 1.9;
+    color: var(--ink);
+    font-weight: 300;
+    margin-bottom: 18px;
+    position: relative;
+  }
+  p em { font-style: italic; color: var(--rose); }
+  p strong { font-weight: 400; color: #5a1a25; }
+
+  /* pull-quote */
+  .pull {
+    margin: 28px 0;
+    padding: 18px 28px;
+    border-left: 3px solid var(--rose-lt);
+    background: rgba(192,57,75,.05);
+    border-radius: 0 6px 6px 0;
+  }
+  .pull p {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(1.3rem, 3vw, 1.7rem);
+    color: var(--rose);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  .closing {
+    margin-top: 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+  }
+  .closing-line {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(1.5rem, 3.5vw, 2rem);
+    color: var(--rose);
+  }
+  .closing-name {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(1.9rem, 4.5vw, 2.6rem);
+    color: var(--rose);
+    line-height: 1.1;
+  }
+  .closing-hearts { font-size: 1.1rem; letter-spacing: 4px; color: var(--rose-lt); }
+
+  /* ── rose decoration ── */
+  .rose-footer {
+    border-top: 1px solid rgba(192,57,75,.15);
+    margin-top: 32px;
+    padding-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    font-size: 1.4rem;
+    opacity: .7;
+  }
+
+  @media (max-width: 480px) {
+    .letter { padding: 24px 22px 32px; }
+    .letter::before { left: 0; display: none; }
+    .band { padding: 22px 20px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- floating rose petals -->
+<div class="petals" id="petals"></div>
+
+<div class="envelope">
+
+  <div class="band">
+    <span class="heart-icon">🌹</span>
+    <span class="band-title">A Letter From My Heart</span>
+    <span class="heart-icon">🌹</span>
+  </div>
+
+  <div class="seal-wrap">
+    <div class="seal">💌</div>
+  </div>
+
+  <div class="letter">
+    <div class="lines"></div>
+
+    <div class="date">May 25, 2026</div>
+
+    <div class="salutation">My Dearest Queen, My Everything,</div>
+
+    <p>
+      I am writing this with a heart full of remorse and eyes full of love — because you deserve nothing less than my complete honesty. I know I came home late last night, and even though I did let you know I was going out, I failed to keep my word about the time. For that, I am <em>truly and deeply sorry.</em>
+    </p>
+
+    <p>
+      Please know that <strong>every minute I was away, you were on my mind.</strong> You are not just someone I love — you are the person who makes every ordinary moment feel extraordinary. You are my calm in every storm, my light in every dark room, and the very reason I want to be a better man every single day.
+    </p>
+
+    <div class="pull">
+      <p>"You are my world, my Queen, and you deserve someone who honours your trust — always."</p>
+    </div>
+
+    <p>
+      I should have kept you better informed. I should have checked in more. I should have remembered that your peace of mind matters more than anything else going on in my life. Worrying you was never my intention, but <em>my intentions mean nothing if my actions cause you pain.</em>
+    </p>
+
+    <p>
+      You are not just my partner — you are my <strong>home</strong>. The way you carry yourself, the grace you show even when you're hurt, the warmth of your heart that I so often take for granted — all of it reminds me how incredibly lucky I am to have you. And yet, I let you down. That sits heavily on my chest.
+    </p>
+
+    <p>
+      I promise you this — I will communicate better, I will be more thoughtful, and I will make sure you never have to sit up wondering where I am or when I'll be home. <em>You are worth so much more than uncertainty.</em> You are worth every effort, every change, every sacrifice.
+    </p>
+
+    <p>
+      Please find it in your beautiful heart to forgive me. Not because I deserve it, but because this love between us is something I will <strong>never stop fighting for.</strong> You are my Queen, my world, and my greatest blessing.
+    </p>
+
+    <div class="closing">
+      <span class="closing-line">Forever and always yours,</span>
+      <span class="closing-name">Your King 👑</span>
+      <span class="closing-hearts">♥ ♥ ♥</span>
+    </div>
+
+    <div class="rose-footer">
+      <span>🌹</span><span>💗</span><span>🌹</span><span>💗</span><span>🌹</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  // generate floating petals
+  const container = document.getElementById('petals');
+  const colors = ['#c0394b','#e8758a','#f4a0b0','#ffd0da','#d63b52'];
+  for (let i = 0; i < 28; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.style.cssText = `
+      left: ${Math.random()*100}%;
+      background: ${colors[Math.floor(Math.random()*colors.length)]};
+      width: ${8 + Math.random()*10}px;
+      height: ${12 + Math.random()*14}px;
+      animation-duration: ${5 + Math.random()*8}s;
+      animation-delay: ${Math.random()*10}s;
+      border-radius: ${Math.random()>.5 ? '50% 0 50% 0' : '0 50% 0 50%'};
+      opacity: 0;
+    `;
+    container.appendChild(p);
+  }
+</script>
+</body>
+</html>

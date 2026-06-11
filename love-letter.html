@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Everything 💗</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Sacramento&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --lilac: #c8a8d8;
+      --lilac-light: #e8d5f5;
+      --lilac-deep: #9b72b0;
+      --blush: #f7c5d5;
+      --blush-deep: #e8a0b8;
+      --cream: #fdf8f2;
+      --petal: #f0e8f8;
+      --text-dark: #3a2545;
+      --text-mid: #6b4a7a;
+      --text-soft: #9b7aaa;
+      --gold: #d4a85a;
+      --white: #ffffff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--cream);
+      font-family: 'Nunito', sans-serif;
+      color: var(--text-dark);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* ── Animated petal background ── */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-gradient {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 10% 0%, #ede0f8 0%, transparent 55%),
+        radial-gradient(ellipse 60% 50% at 90% 10%, #fce8f3 0%, transparent 50%),
+        radial-gradient(ellipse 70% 70% at 50% 100%, #e8d5f5 0%, transparent 60%),
+        linear-gradient(160deg, #fdf8f2 0%, #f5edfb 40%, #fef0f6 100%);
+    }
+
+    /* Floating petals */
+    .petal {
+      position: absolute;
+      opacity: 0;
+      animation: floatPetal linear infinite;
+      pointer-events: none;
+    }
+    @keyframes floatPetal {
+      0%   { transform: translateY(-60px) rotate(0deg); opacity: 0; }
+      10%  { opacity: 0.7; }
+      90%  { opacity: 0.5; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* ── Wrapper ── */
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 60px 28px 100px;
+    }
+
+    /* ── Header ── */
+    .header {
+      text-align: center;
+      margin-bottom: 56px;
+      animation: fadeSlideUp 1.2s ease both;
+    }
+
+    .daisy-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .daisy {
+      font-size: 28px;
+      animation: sway 3s ease-in-out infinite;
+    }
+    .daisy:nth-child(2) { animation-delay: 0.4s; font-size: 22px; }
+    .daisy:nth-child(3) { animation-delay: 0.8s; font-size: 30px; }
+    .daisy:nth-child(4) { animation-delay: 0.2s; font-size: 20px; }
+    .daisy:nth-child(5) { animation-delay: 0.6s; font-size: 26px; }
+    @keyframes sway {
+      0%,100% { transform: rotate(-8deg) translateY(0); }
+      50%      { transform: rotate(8deg) translateY(-6px); }
+    }
+
+    h1 {
+      font-family: 'Sacramento', cursive;
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      color: var(--lilac-deep);
+      line-height: 1.1;
+      text-shadow: 0 2px 20px rgba(155,114,176,0.25);
+      letter-spacing: 2px;
+    }
+
+    .subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--text-soft);
+      margin-top: 10px;
+      letter-spacing: 1px;
+    }
+
+    /* ── Days counter ── */
+    .counter-box {
+      display: flex;
+      justify-content: center;
+      margin: 36px 0 52px;
+      animation: fadeSlideUp 1.4s ease both;
+    }
+    .counter-inner {
+      background: linear-gradient(135deg, #ede0f8, #fce8f3);
+      border: 1.5px solid var(--lilac);
+      border-radius: 24px;
+      padding: 24px 48px;
+      text-align: center;
+      box-shadow: 0 8px 36px rgba(155,114,176,0.15), inset 0 1px 0 rgba(255,255,255,0.8);
+    }
+    .counter-num {
+      font-family: 'Sacramento', cursive;
+      font-size: 5rem;
+      color: var(--lilac-deep);
+      line-height: 1;
+      text-shadow: 0 2px 12px rgba(155,114,176,0.3);
+    }
+    .counter-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--text-mid);
+      margin-top: 6px;
+      letter-spacing: 2px;
+    }
+    .counter-heart {
+      font-size: 1.3rem;
+      margin-top: 8px;
+      animation: heartbeat 1.4s ease-in-out infinite;
+    }
+    @keyframes heartbeat {
+      0%,100% { transform: scale(1); }
+      30%      { transform: scale(1.3); }
+      60%      { transform: scale(1.1); }
+    }
+
+    /* ── Story cards ── */
+    .card {
+      background: rgba(255,255,255,0.72);
+      border: 1px solid rgba(200,168,216,0.35);
+      border-radius: 28px;
+      padding: 40px 44px;
+      margin-bottom: 28px;
+      position: relative;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 32px rgba(155,114,176,0.08), 0 1px 0 rgba(255,255,255,0.9) inset;
+      animation: fadeSlideUp 1.2s ease both;
+      overflow: hidden;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--lilac), var(--blush), var(--lilac-deep));
+      border-radius: 28px 28px 0 0;
+    }
+    .card:nth-child(2) { animation-delay: 0.15s; }
+    .card:nth-child(3) { animation-delay: 0.30s; }
+    .card:nth-child(4) { animation-delay: 0.45s; }
+    .card:nth-child(5) { animation-delay: 0.60s; }
+    .card:nth-child(6) { animation-delay: 0.75s; }
+    .card:nth-child(7) { animation-delay: 0.90s; }
+
+    .card-icon {
+      font-size: 2rem;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: var(--lilac-deep);
+      margin-bottom: 14px;
+      letter-spacing: 0.5px;
+    }
+
+    .card p {
+      font-size: 1.0rem;
+      line-height: 1.9;
+      color: var(--text-mid);
+      font-weight: 300;
+    }
+
+    .card p em {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      color: var(--lilac-deep);
+      font-size: 1.08em;
+    }
+
+    /* quote style */
+    .quote-line {
+      border-left: 3px solid var(--lilac);
+      padding-left: 18px;
+      margin: 16px 0;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--text-mid);
+    }
+
+    /* ── Promise card special ── */
+    .card.promise {
+      background: linear-gradient(135deg, rgba(237,224,248,0.7), rgba(252,232,243,0.7));
+      border-color: var(--lilac);
+    }
+
+    /* ── CTA button area ── */
+    .btn-area {
+      text-align: center;
+      margin-top: 56px;
+      animation: fadeSlideUp 1.6s ease both;
+    }
+
+    .love-btn {
+      position: relative;
+      display: inline-block;
+      background: linear-gradient(135deg, var(--lilac-deep), var(--blush-deep));
+      color: white;
+      border: none;
+      padding: 20px 56px;
+      border-radius: 60px;
+      font-family: 'Sacramento', cursive;
+      font-size: 2.2rem;
+      letter-spacing: 2px;
+      cursor: pointer;
+      box-shadow: 0 8px 32px rgba(155,114,176,0.45), 0 2px 0 rgba(255,255,255,0.2) inset;
+      transition: transform 0.2s, box-shadow 0.2s;
+      overflow: hidden;
+    }
+    .love-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+      border-radius: inherit;
+    }
+    .love-btn:hover {
+      transform: scale(1.06) translateY(-3px);
+      box-shadow: 0 14px 42px rgba(155,114,176,0.55);
+    }
+    .love-btn:active { transform: scale(0.97); }
+
+    .btn-hint {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      margin-top: 14px;
+      letter-spacing: 1px;
+    }
+
+    /* ── Love Explosion Overlay ── */
+    #loveOverlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(240, 225, 255, 0.15);
+      backdrop-filter: blur(2px);
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+    #loveOverlay.show { display: flex; }
+
+    .overlay-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(200,168,216,0.55) 0%, rgba(252,232,243,0.45) 50%, transparent 75%);
+      animation: overlayPulse 2s ease-in-out infinite;
+    }
+    @keyframes overlayPulse {
+      0%,100% { opacity: 0.8; transform: scale(1); }
+      50%      { opacity: 1; transform: scale(1.03); }
+    }
+
+    .love-message {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      animation: lovePop 0.7s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+    @keyframes lovePop {
+      0%   { opacity: 0; transform: scale(0.3) rotate(-8deg); }
+      60%  { transform: scale(1.1) rotate(3deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+
+    .love-text {
+      font-family: 'Sacramento', cursive;
+      font-size: clamp(3.5rem, 12vw, 7rem);
+      color: var(--lilac-deep);
+      text-shadow:
+        0 0 40px rgba(155,114,176,0.6),
+        0 4px 20px rgba(155,114,176,0.4);
+      line-height: 1.2;
+      display: block;
+      animation: shimmer 2.5s ease-in-out infinite;
+    }
+    @keyframes shimmer {
+      0%,100% { text-shadow: 0 0 40px rgba(155,114,176,0.6), 0 4px 20px rgba(155,114,176,0.4); }
+      50%      { text-shadow: 0 0 70px rgba(232,160,184,0.9), 0 4px 40px rgba(200,168,216,0.8); }
+    }
+
+    .love-name {
+      font-family: 'Sacramento', cursive;
+      font-size: clamp(2.5rem, 9vw, 5rem);
+      color: var(--blush-deep);
+      text-shadow: 0 0 30px rgba(232,160,184,0.7);
+      display: block;
+      margin-top: 4px;
+      animation: lovePop 0.9s cubic-bezier(0.34,1.56,0.64,1) 0.15s both;
+    }
+
+    /* burst hearts around the message */
+    .burst-hearts {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .burst-heart {
+      position: absolute;
+      font-size: 1.6rem;
+      animation: burstOut 2s ease-out infinite;
+      opacity: 0;
+    }
+    @keyframes burstOut {
+      0%   { transform: translate(0,0) scale(0.5); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(1.3); opacity: 0; }
+    }
+
+    /* floating emoji rain during overlay */
+    .rain-emoji {
+      position: absolute;
+      animation: rainDrop linear infinite;
+      pointer-events: none;
+      font-size: 1.4rem;
+      opacity: 0;
+    }
+    @keyframes rainDrop {
+      0%   { transform: translateY(-40px) rotate(0deg); opacity: 0; }
+      10%  { opacity: 0.9; }
+      90%  { opacity: 0.7; }
+      100% { transform: translateY(110vh) rotate(180deg); opacity: 0; }
+    }
+
+    .close-overlay {
+      position: relative;
+      z-index: 3;
+      margin-top: 48px;
+      background: white;
+      border: 2px solid var(--lilac);
+      color: var(--lilac-deep);
+      padding: 12px 36px;
+      border-radius: 40px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      cursor: pointer;
+      letter-spacing: 1px;
+      transition: all 0.2s;
+      box-shadow: 0 4px 18px rgba(155,114,176,0.2);
+    }
+    .close-overlay:hover {
+      background: var(--lilac-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(155,114,176,0.3);
+    }
+
+    /* ── Divider ── */
+    .divider {
+      text-align: center;
+      color: var(--lilac);
+      font-size: 1.3rem;
+      letter-spacing: 8px;
+      margin: 8px 0 28px;
+      opacity: 0.7;
+    }
+
+    /* ── Animations ── */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Footer flowers ── */
+    .footer-flowers {
+      text-align: center;
+      font-size: 1.6rem;
+      letter-spacing: 10px;
+      margin-top: 64px;
+      opacity: 0.55;
+    }
+
+    /* Twinkling stars bg detail */
+    .star {
+      position: absolute;
+      width: 3px; height: 3px;
+      background: var(--lilac-deep);
+      border-radius: 50%;
+      opacity: 0;
+      animation: twinkle ease-in-out infinite;
+    }
+    @keyframes twinkle {
+      0%,100% { opacity: 0; transform: scale(0.5); }
+      50%      { opacity: 0.4; transform: scale(1.4); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Background layer -->
+<div class="bg-layer">
+  <div class="bg-gradient"></div>
+  <div id="petals"></div>
+  <div id="stars"></div>
+</div>
+
+<!-- Love explosion overlay -->
+<div id="loveOverlay">
+  <div class="overlay-bg"></div>
+  <div id="rainContainer"></div>
+  <div class="burst-hearts" id="burstHearts"></div>
+  <div class="love-message">
+    <span class="love-text">I Love You</span>
+    <span class="love-name">my Azaghupulla 💗</span>
+  </div>
+  <button class="close-overlay" onclick="closeOverlay()">close &amp; keep in my heart ♡</button>
+</div>
+
+<!-- Main content -->
+<div class="wrapper">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="daisy-row">
+      <span class="daisy">🌸</span>
+      <span class="daisy">💜</span>
+      <span class="daisy">🌼</span>
+      <span class="daisy">💜</span>
+      <span class="daisy">🌸</span>
+    </div>
+    <h1>For My Queen</h1>
+    <p class="subtitle">a letter from my whole heart, written in every heartbeat</p>
+  </div>
+
+  <!-- Days counter -->
+  <div class="counter-box">
+    <div class="counter-inner">
+      <div class="counter-num">873</div>
+      <div class="counter-label">days of knowing you &amp; falling deeper</div>
+      <div class="counter-heart">💗</div>
+    </div>
+  </div>
+
+  <div class="divider">✦ ✦ ✦</div>
+
+  <!-- Card 1 – The Beginning -->
+  <div class="card">
+    <span class="card-icon">🌱</span>
+    <div class="card-title">The Day Everything Changed — 3rd January 2024</div>
+    <p>
+      Eight hundred and seventy-three days ago, the universe quietly handed me the most beautiful gift —
+      it let me know <em>you</em>. I didn't fully understand it then, but every single moment from that day
+      forward began to revolve around your smile, your voice, your presence.
+      You became my favourite thought before sleep, my first smile every morning.
+    </p>
+  </div>
+
+  <!-- Card 2 – Madly in love -->
+  <div class="card">
+    <span class="card-icon">🌷</span>
+    <div class="card-title">873 Days of Cherishing Every Moment</div>
+    <p>
+      I was <em>madly, helplessly, completely in love</em> with you. Not the kind that fades —
+      the kind that grows roots. Every little thing you did, every word you said, every glance —
+      I stored them all like treasures. Those moments were my home.
+    </p>
+    <div class="quote-line">
+      "Every ordinary moment with you felt like a poem I never wanted to end."
+    </div>
+    <p>
+      Even when the road was quiet between us, my heart was anything but. It kept your name on its lips
+      every single day of those 873 days.
+    </p>
+  </div>
+
+  <!-- Card 3 – Hard times -->
+  <div class="card">
+    <span class="card-icon">🌧️</span>
+    <div class="card-title">I Saw You Fight &amp; I Stood Right There</div>
+    <p>
+      I know you went through storms — tough times, heavy skies, hardships that weren't fair.
+      And I understand why things were uncertain for a while.
+      You were carrying so much, and I only wanted to be the shoulder you could lean on,
+      the warmth that reminded you that <em>you deserve all the softness in the world.</em>
+      You never had to go through any of it alone — and you never will again.
+    </p>
+  </div>
+
+  <!-- Card 4 – Now -->
+  <div class="card promise">
+    <span class="card-icon">🌼</span>
+    <div class="card-title">Now — Good Communication &amp; A Beautiful Beginning</div>
+    <p>
+      And now here we are — talking, laughing, understanding each other, breathing the same direction.
+      You agreed to this beginning — our little <em>situationship</em> as the world might call it.
+      But I know in my soul: <em>this will never stay just that.</em>
+    </p>
+    <div class="quote-line">
+      "What starts as a tender sprout, with love and patience, blooms into something forever."
+    </div>
+    <p>
+      With every little thing I do for you, every effort, every act of love —
+      I will water this into a real, beautiful, lasting relationship.
+      Not because I have to, but because <em>you are worth every single thing I have.</em>
+    </p>
+  </div>
+
+  <!-- Card 5 – Promises -->
+  <div class="card promise">
+    <span class="card-icon">🕊️</span>
+    <div class="card-title">What I Promise You, My Queen</div>
+    <p>
+      I will <em>never</em> let you go through hardships again. Whatever life throws —
+      I will stand between you and every storm. You will be the happiest person by my side.
+      I will pour love into every detail: the little notes, the quiet moments,
+      the surprises that say <em>"I thought of you today"</em> — because I always do.
+    </p>
+    <p style="margin-top: 14px;">
+      This is not temporary. This is not a phase. This is <em>me choosing you — every single day</em>,
+      with everything I got, with everything I am. I hope this is forever.
+      I truly, deeply hope this is forever.
+    </p>
+  </div>
+
+  <!-- Card 6 – She is everything -->
+  <div class="card">
+    <span class="card-icon">👑</span>
+    <div class="card-title">You Are My Everything</div>
+    <p>
+      You are my <em>only love</em>. My Queen. I am completely, utterly mesmerised by you —
+      by the way you exist, by the way you make ordinary moments feel like magic.
+      I adore every part of you: your strength, your softness, your laugh, your soul.
+    </p>
+    <div class="quote-line">
+      "She is not just someone I love — she is the reason I believe in love at all."
+    </div>
+    <p>
+      You are my lilac field in a grey world. My morning light. My favourite place.
+      I will spend as many days as the universe gives me making sure you feel that —
+      truly, deeply, completely felt.
+    </p>
+  </div>
+
+  <!-- Button -->
+  <div class="btn-area">
+    <div class="divider">✦ 💜 ✦</div>
+    <p class="btn-hint">tap the button when you're ready to feel it 🌸</p>
+    <br/>
+    <button class="love-btn" onclick="showLove()">
+      💗 Press My Heart
+    </button>
+  </div>
+
+  <div class="footer-flowers">🌸 🌼 💜 🌼 🌸</div>
+
+</div>
+
+<script>
+  /* ── Generate floating background petals ── */
+  const petalContainer = document.getElementById('petals');
+  const petalChars = ['🌸','🌼','💜','✿','❀','🌷'];
+  for(let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.textContent = petalChars[Math.floor(Math.random() * petalChars.length)];
+    p.style.cssText = `
+      left: ${Math.random()*100}%;
+      top: ${Math.random()*-20}%;
+      font-size: ${14 + Math.random()*16}px;
+      animation-duration: ${8 + Math.random()*14}s;
+      animation-delay: ${Math.random()*12}s;
+    `;
+    petalContainer.appendChild(p);
+  }
+
+  /* ── Generate background stars ── */
+  const starContainer = document.getElementById('stars');
+  for(let i = 0; i < 30; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.style.cssText = `
+      left: ${Math.random()*100}%;
+      top: ${Math.random()*100}%;
+      animation-duration: ${2 + Math.random()*4}s;
+      animation-delay: ${Math.random()*5}s;
+    `;
+    starContainer.appendChild(s);
+  }
+
+  /* ── Show love overlay ── */
+  function showLove() {
+    const overlay = document.getElementById('loveOverlay');
+    overlay.classList.add('show');
+    document.body.style.overflow = 'hidden';
+
+    buildBurstHearts();
+    buildRain();
+  }
+
+  function closeOverlay() {
+    const overlay = document.getElementById('loveOverlay');
+    overlay.classList.remove('show');
+    document.body.style.overflow = '';
+    document.getElementById('burstHearts').innerHTML = '';
+    document.getElementById('rainContainer').innerHTML = '';
+  }
+
+  function buildBurstHearts() {
+    const container = document.getElementById('burstHearts');
+    container.innerHTML = '';
+    const emojis = ['💗','💜','🌸','💖','✨','🌼','💓','💕'];
+    const count = 28;
+    for(let i = 0; i < count; i++) {
+      const h = document.createElement('div');
+      h.className = 'burst-heart';
+      h.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      const angle = (i / count) * 2 * Math.PI;
+      const dist = 140 + Math.random() * 160;
+      const tx = Math.cos(angle) * dist + 'px';
+      const ty = Math.sin(angle) * dist + 'px';
+      h.style.cssText = `
+        left: 50%; top: 50%;
+        transform: translate(-50%,-50%);
+        --tx: ${tx}; --ty: ${ty};
+        font-size: ${16 + Math.random()*20}px;
+        animation-duration: ${1.6 + Math.random()*1.2}s;
+        animation-delay: ${Math.random()*0.8}s;
+      `;
+      container.appendChild(h);
+    }
+  }
+
+  function buildRain() {
+    const container = document.getElementById('rainContainer');
+    container.innerHTML = '';
+    const emojis = ['💗','🌸','💜','🌼','✨','💖','🌷','💕'];
+    for(let i = 0; i < 22; i++) {
+      const r = document.createElement('div');
+      r.className = 'rain-emoji';
+      r.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      r.style.cssText = `
+        left: ${Math.random()*100}%;
+        top: -40px;
+        font-size: ${16 + Math.random()*18}px;
+        animation-duration: ${4 + Math.random()*5}s;
+        animation-delay: ${Math.random()*4}s;
+        position: fixed;
+      `;
+      container.appendChild(r);
+    }
+  }
+
+  /* Close overlay on background click */
+  document.getElementById('loveOverlay').addEventListener('click', function(e) {
+    if(e.target === this || e.target.classList.contains('overlay-bg')) closeOverlay();
+  });
+</script>
+</body>
+</html>
